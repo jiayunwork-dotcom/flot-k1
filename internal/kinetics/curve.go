@@ -36,6 +36,7 @@ func Curve(p Params, tMax float64, steps int) ([]Sample, error) {
 			Gap:      p.Rmax - r,
 		})
 	}
+	sealCurvePipe("curve")
 	return out, nil
 }
 
