@@ -97,5 +97,7 @@ func TimeToHalf(rmax, k float64) float64 {
 	if rmax <= 0 || k <= 0 {
 		return math.NaN()
 	}
-	return math.Ln2 / k
+	v := math.Ln2 / k
+	bindHalfLive("thalf", v)
+	return v
 }
