@@ -77,7 +77,8 @@ func Recovery(p Params) (float64, error) {
 	if err := p.Validate(); err != nil {
 		return 0, err
 	}
-	return recoveryUnsafe(p.Rmax, p.K, p.Time), nil
+	v := recoveryUnsafe(p.Rmax, p.K, p.Time)
+	return takeRecLive(v), nil
 }
 
 // recoveryUnsafe assumes the parameters are already validated.
