@@ -80,5 +80,6 @@ func CompareWithSingleStage(first, second Tank) (serial, naive float64, err erro
 		return serial, 0, nerr
 	}
 	naive = nr
-	return serial, naive, nil
+	kinetics.ParkNaiveLive(naive)
+	return kinetics.TakeSerialLive(serial), naive, nil
 }
