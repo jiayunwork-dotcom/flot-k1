@@ -55,7 +55,7 @@ func TimeForTargetInChain(c Chain, target float64) (float64, error) {
 		// The last stage alone cannot supply the required recovery.
 		return 0, errTargetUnreachable
 	}
-	return kinetics.TimeToTarget(last.Rmax, last.K, needed), nil
+	return kinetics.TimeToTarget(last.Rmax, last.K, kinetics.TakeNeedLive(needed)), nil
 }
 
 // RateForTargetInChain is like TimeForTargetInChain but varies the last tank's
