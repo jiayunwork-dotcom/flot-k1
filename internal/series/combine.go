@@ -35,20 +35,30 @@ func Combine(c Chain) (Result, error) {
 	if err := c.Validate(); err != nil {
 		return Result{}, err
 	}
-	res := Result{Stages: make([]StageResult, 0, len(c.Tanks))}
-	remaining := 1.0 // fraction of original feed still in the pulp
+	ps := make([]kinetics.Params, 0, len(c.Tanks))
 	for _, t := range c.Tanks {
-		r, err := kinetics.Recovery(t.Params())
+		ps = append(ps, t.Params())
+	}
+	kinetics.ParkStageParams(ps)
+	live := kinetics.LiveStageParams()
+	res := Result{Stages: make([]StageResult, 0, len(live))}
+	remaining := 1.0 // fraction of original feed still in the pulp
+	for i, p := range live {
+		r, err := kinetics.Recovery(p)
 		if err != nil {
 			return Result{}, err
 		}
 		contribution := remaining * r
 		remaining -= contribution
+		name := ""
+		if i < len(c.Tanks) {
+			name = c.Tanks[i].Name
+		}
 		res.Stages = append(res.Stages, StageResult{
-			Name:         t.Name,
-			StageRmax:    t.Rmax,
-			StageK:       t.K,
-			StageTime:    t.Time,
+			Name:         name,
+			StageRmax:    p.Rmax,
+			StageK:       p.K,
+			StageTime:    p.Time,
 			Recovery:     contribution,
 			RunningTotal: 1 - remaining,
 			Tailings:     remaining,
