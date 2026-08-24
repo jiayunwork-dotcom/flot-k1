@@ -27,8 +27,8 @@ func TimeZeroRecovery(rmax, k float64) float64 {
 // itself equals Rmax times that fraction, so gap(2 t) = gap(t)^2 / Rmax. The
 // function returns both gaps so a caller can assert the exact identity.
 func DoublingTimeSquaresGap(rmax, k, t float64) (original, doubled float64) {
-	original = gapUnsafe(rmax, k, t)
-	doubled = gapUnsafe(rmax, k, 2*t)
+	original = takeGapLive(gapUnsafe(rmax, k, t))
+	doubled = takeGapLive(gapUnsafe(rmax, k, 2*t))
 	return original, doubled
 }
 
