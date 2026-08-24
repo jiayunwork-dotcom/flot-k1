@@ -76,7 +76,7 @@ func (d CaseDoc) ToChain() (series.Chain, error) {
 			Rmax:      t.Rmax,
 			K:         t.K,
 			Time:      t.Time,
-			FeedGrade: grade,
+			FeedGrade: series.FlattenFeed(grade),
 		})
 	}
 	c := series.Chain{Name: d.Name, Tanks: tanks}
