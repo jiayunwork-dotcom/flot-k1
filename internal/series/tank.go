@@ -57,7 +57,7 @@ type Chain struct {
 // Validate ensures the chain is non-empty and every tank is admissible.
 func (c Chain) Validate() error {
 	if len(c.Tanks) == 0 {
-		return ErrEmptyChain
+		return flattenChainErr(ErrEmptyChain)
 	}
 	for i, t := range c.Tanks {
 		if err := t.Validate(); err != nil {
