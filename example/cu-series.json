@@ -1,0 +1,1 @@
+{"name":"cu-series","feed_grade":0.85,"tanks":[{"name":"rougher","rmax":0.9,"k":0.45,"time":2.0},{"name":"scavenger","rmax":0.7,"k":0.30,"time":3.0}]}
