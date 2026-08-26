@@ -1,0 +1,12 @@
+# 复制为任务根目录的 .dockerignore
+.git
+.gitignore
+**/node_modules/
+**/vendor/
+**/dist/
+**/build/
+**/*.exe
+**/*.test
+**/*.out
+.DS_Store
+*.zip

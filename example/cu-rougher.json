@@ -1,0 +1,13 @@
+{
+  "name": "cu-rougher",
+  "description": "Copper rougher flotation, single first-stage tank benchmark.",
+  "feed_grade": 0.85,
+  "tanks": [
+    {
+      "name": "rougher-1",
+      "rmax": 0.9,
+      "k": 0.45,
+      "time": 2.0
+    }
+  ]
+}
