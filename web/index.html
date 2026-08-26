@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一级浮选回收率核算</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>一级浮选回收率</h1>
+  <p>提交 Rmax、k、时间与槽数 JSON，由后端给出回收率、Klimpel 对照与单槽全混对比。</p>
+</header>
+<main>
+  <section class="panel">
+    <h2>算例 JSON</h2>
+    <textarea id="body" rows="16">{
+  "name": "cu-rougher",
+  "feed_grade": 0.85,
+  "tanks": [{"name": "rougher-1", "rmax": 0.9, "k": 0.45, "time": 2.0}]
+}</textarea>
+    <div class="actions">
+      <button id="btn-example" type="button">加载示例</button>
+      <button id="btn-run" type="button">核算 /api/recover</button>
+    </div>
+    <p id="hint" class="hint"></p>
+  </section>
+  <section class="panel" id="err-panel" hidden><h2>后端错误</h2><pre id="err-text"></pre></section>
+  <section class="panel" id="out-panel" hidden><h2>结果</h2><table id="out-table"></table></section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
